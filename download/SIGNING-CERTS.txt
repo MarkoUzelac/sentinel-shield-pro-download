@@ -1,0 +1,4 @@
+Sentinel Shield PRO v1.0.1
+STATUS: PENDING — production signer has not been verified against a signed release APK.
+No public production certificate fingerprint is asserted by this file.
+Historical fingerprints are intentionally excluded until the actual release signer is independently verified.

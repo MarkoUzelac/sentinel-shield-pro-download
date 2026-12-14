@@ -1,0 +1,61 @@
+name: Website validation
+on:
+  push:
+    branches: [main, "website/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate required files and fail-closed release state
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(index.html download/index.html readme/index.html assets/css/style.css assets/js/main.js robots.txt sitemap.xml _headers _redirects download/SHA256SUMS.txt download/SIGNING-CERTS.txt docs/RELEASE_PROCESS.md docs/SECURITY.md docs/DEPLOYMENT.md docs/VALIDATION.md)
+          for file in "${required[@]}"; do test -s "$file" || { echo "::error::Missing or empty: $file"; exit 1; }; done
+          grep -q 'RELEASE VALIDATION IN PROGRESS' index.html
+          grep -q 'PRODUCTION RELEASE NOT YET VERIFIED' download/index.html
+          ! grep -Eiq 'https?://[^ ]+\.apk' index.html download/index.html
+          ! grep -Eiq '^[0-9a-f]{64}[[:space:]]+.*\.apk' download/SHA256SUMS.txt
+          grep -q 'STATUS: PENDING' download/SHA256SUMS.txt
+          grep -q 'STATUS: PENDING' download/SIGNING-CERTS.txt
+          grep -q 'sitemap.xml' robots.txt
+          grep -q 'https://sentinel-shield-pro-download.pages.dev/' sitemap.xml
+          echo "Static portal structure and fail-closed release gate: PASS"
+      - name: Validate HTML metadata and local references
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re, sys
+          files = [Path("index.html"), Path("download/index.html"), Path("readme/index.html")]
+          errors=[]
+          class Check(HTMLParser):
+              def __init__(self): super().__init__(); self.title=False; self.h1=0
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if tag=="title": self.title=True
+                  if tag=="h1": self.h1+=1
+                  if tag=="link" and a.get("rel")=="canonical" and not a.get("href","").startswith("https://"): errors.append("invalid canonical")
+                  if tag=="script" and a.get("src","").startswith("/") and not Path(a["src"].lstrip("/")).exists(): errors.append("missing script "+a["src"])
+                  if tag=="link" and a.get("rel")=="stylesheet" and a.get("href","").startswith("/") and not Path(a["href"].lstrip("/")).exists(): errors.append("missing stylesheet "+a["href"])
+          for p in files:
+              parser=Check(); parser.feed(p.read_text())
+              if not parser.title: errors.append(f"{p}: missing title")
+              if parser.h1!=1: errors.append(f"{p}: expected exactly one h1, got {parser.h1}")
+          for p in [Path("index.html"),Path("download/index.html"),Path("readme/index.html")]:
+              content=p.read_text()
+              for href in re.findall(r'href="(/[^"]*)"',content):
+                  target=href.split("#",1)[0].split("?",1)[0]
+                  if target and target!="/" and not Path(target.lstrip("/")).exists() and not Path(target.lstrip("/")+"index.html").exists():
+                      errors.append(f"{p}: unresolved local link {href}")
+          if errors:
+              print("\n".join(errors)); sys.exit(1)
+          print("HTML metadata, heading hierarchy and local references: PASS")
+          PY
