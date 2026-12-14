@@ -1,0 +1,3 @@
+Sentinel Shield PRO v1.0.1
+STATUS: PENDING — no production APK has been published or independently verified.
+No checksum is available. Do not treat this file as a verified release manifest.
