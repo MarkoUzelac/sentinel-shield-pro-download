@@ -6,24 +6,49 @@ Public download portal for Sentinel Shield PRO.
 
 **v1.0.1 — RELEASE VALIDATION IN PROGRESS**
 
-No production APK is currently published. The previous available CI APK was a debug build with a mismatched package identity and is not suitable for public distribution. Do not use it as an installer.
+The public portal is prepared for v1.0.1. No production APK is currently published. The previously available CI APK was a debug build with a mismatched package identity and is not suitable for public distribution.
 
-Expected application identity:
+| Field | Expected value |
+|---|---|
+| Package | `com.uzylabs.sentinelshield.prosec` |
+| Version | `1.0.1` |
+| Version code | `10100` |
+| Minimum Android | API 24 / Android 7.0 |
+| Target Android | API 36 / Android 16 |
+| Release state | Validation in progress |
 
-- Package: `com.uzylabs.sentinelshield.prosec`
-- Version: `1.0.1`
-- Version code: `10100`
-- Minimum Android: API 24
-- Target Android: API 36
+The download button remains disabled until a production-signed artifact is built, verified and published as a GitHub Release asset. The portal does not fabricate a checksum, certificate fingerprint, file size, publication date or download URL.
 
-The download link remains disabled until a production-signed artifact is built, verified, and published as a GitHub Release asset.
+## Portal features
 
-## Security
+- Responsive UZY LABS dark/phosphor-green design.
+- Dedicated home, download and documentation routes.
+- Explicit fail-closed release status.
+- SHA256 and signing-certificate status documents.
+- Static SEO metadata, robots.txt and sitemap.xml.
+- Cloudflare Pages headers and redirects.
+- GitHub Actions validation workflow.
 
-A checksum verifies file integrity, not publisher identity. A release must also pass APK package/version inspection and signing-certificate verification against the approved production fingerprint.
+## Local development
 
-See [Security](docs/SECURITY.md), [Release process](docs/RELEASE_PROCESS.md), and [Validation](docs/VALIDATION.md).
+This is a static HTML site; no package manager or build step is required. Serve the repository root with any static HTTP server. The deployed output directory is the repository root.
+
+## Validation
+
+GitHub Actions workflow: [Website validation](.github/workflows/website-validation.yml).
+
+It checks required files, fail-closed release status, metadata, headings and local references.
+
+## Release verification
+
+See [Release process](docs/RELEASE_PROCESS.md), [Security](docs/SECURITY.md), [Deployment](docs/DEPLOYMENT.md), and [Validation register](docs/VALIDATION.md).
+
+A SHA256 checksum establishes byte integrity, not publisher identity. The APK signer must independently match the approved production certificate. Do not publish debug, unsigned or mismatched-package builds.
 
 ## Project separation
 
-This public repository contains only the download portal and public release assets. Android source remains in the private `MarkoUzelac/Sentinel-shield-pro` repository. Veilward Free is a separate product and is not part of this portal.
+This public repository contains only the download portal and public release assets. Android source remains in the private [MarkoUzelac/Sentinel-shield-pro](https://github.com/MarkoUzelac/Sentinel-shield-pro) repository. Veilward Free is a separate product; its APKs, signing identity and release history must never be reused here.
+
+## Support
+
+Report portal defects through GitHub Issues. Do not post passwords, keystores, API keys, personal information or security-sensitive exploit details in public issues.
