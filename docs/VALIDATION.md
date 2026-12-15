@@ -4,7 +4,7 @@
 |---|---|---|
 | Static portal structure | PENDING | GitHub Actions validation workflow |
 | Homepage and download page | PENDING | Preview HTTP checks |
-| Android validation build | BLOCKED | GitHub-hosted runner allocation fails with `startup_failure` before jobs are created |
+| Android validation build | BLOCKED | GitHub-hosted runner allocation fails with `startup_failure` before jobs are created; Codemagic workflow configured but not yet started |\n| Candidate target SDK | PREPARED | API 37 in the v1.0.1 lint-cleanup branch; not yet verified by a completed build |
 | APK production build | BLOCKED | No signed v1.0.1 artifact |
 | Package/version identity | PENDING | Must be verified on final v1.0.1 APK/AAB |
 | Original v1.0.0 APK SHA-256 | VERIFIED | ab9371a35a8f14c086a0a79f719a42a806ce7e40460c99d71b2f6d7cc26a2364 |
