@@ -19,6 +19,14 @@ The above build passed Android SDK installation, Gradle compilation, unit tests,
 
 **Important:** this APK is signed with Android DEBUG signing, not the original EF production certificate. It cannot update the installed EF-signed production app. Do not uninstall the production app to try the DEMO build unless app data is backed up and you understand the consequences. Its build-generated SHA-256 was self-checked, but the numeric digest is not published in the public checksum register yet. An automated public download attempt returned HTTP 401, so a stable public APK mirror has not yet been created.
 
+## Latest Android source candidate
+
+- Branch: [fix/lint-cleanup-test-apk-2026-12-15](https://github.com/MarkoUzelac/Sentinel-shield-pro/tree/fix/lint-cleanup-test-apk-2026-12-15)
+- Candidate commit: `5b641ec023eb528e9e1b44233abcfa9f7adc825d`
+- Pull request: [#25](https://github.com/MarkoUzelac/Sentinel-shield-pro/pull/25)
+- State: source updates are present, but GitHub Actions has not admitted a runner; the candidate branch has not produced a new APK or emulator result.
+- The latest successful APK remains v1.0.1 DEBUG from commit `fa3e9f1c33577c2db335d90e004a4ca9cca896cd`; its Codemagic artifact has no confirmed public mirror.
+
 ## Emulator validation
 
 The private source branch has a follow-up Codemagic workflow change that adds an Android 17 / API 37.2 ARM64 Google APIs emulator smoke test. It is intended to boot the emulator, install the exact generated APK, launch the package, and save a screenshot and logcat. That new emulator run has not yet been confirmed successful; the existing download above remains the last fully verified build.
