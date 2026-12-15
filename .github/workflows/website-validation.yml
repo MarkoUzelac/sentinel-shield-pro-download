@@ -20,14 +20,16 @@ jobs:
           for file in "${required[@]}"; do test -s "$file" || { echo "::error::Missing or empty: $file"; exit 1; }; done
           grep -q 'TEST BUILD VERIFIED' index.html
           grep -q 'PRODUCTION RELEASE NOT YET VERIFIED' download/index.html
-          debug_apk_url='https://api.codemagic.io/artifacts/c5b62fa5-8e54-4c87-877d-44f51187e19d/09e36d60-70e9-4389-9c6c-661a018750bd/SentinelShieldPRO-1.0.1-debug.apk'
-          grep -Fq "$debug_apk_url" index.html
-          grep -Fq "$debug_apk_url" demo.html
-          grep -Fq "$debug_apk_url" download.html
-          grep -Fq "$debug_apk_url" download/index.html
+          build_url='https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd'
+          grep -Fq "$build_url" demo.html
+          grep -Fq "$build_url" download.html
+          grep -Fq "$build_url" download/index.html
           grep -Fq 'DEMO BUILD' demo.html
-          grep -Fq 'DEBUG / TEST APK' download/index.html
+          grep -Fq 'HTTP 401' demo.html
+          grep -Fq 'HTTP 401' download.html
+          grep -Fq 'HTTP 401' download/index.html
           grep -Fq 'PRODUCTION RELEASE NOT YET VERIFIED' download/index.html
+          ! grep -Fq 'https://api.codemagic.io/artifacts/' index.html demo.html download.html download/index.html
           ! grep -Eiq 'https?://[^ ]+/(SentinelShieldPRO-1\.0\.1-(production|release)\.(apk|aab))' index.html download/index.html
           ! grep -Eiq '^[0-9a-f]{64}[[:space:]]+.*\.apk' download/SHA256SUMS.txt
           grep -q 'STATUS: PENDING' download/SHA256SUMS.txt
