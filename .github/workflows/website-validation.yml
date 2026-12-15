@@ -1,7 +1,7 @@
 name: Website validation
 on:
   push:
-    branches: [main, "website/**"]
+    branches: [main, "website/**", "mirror/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -20,7 +20,9 @@ jobs:
           for file in "${required[@]}"; do test -s "$file" || { echo "::error::Missing or empty: $file"; exit 1; }; done
           grep -Fq 'SentinelShieldPro-1.0.2.apk' README.md
           grep -Fq 'f92f8dfce4536c209723a5b3a48c8eb0ab254e98410484ce2860ad61658960a3' download/SHA256SUMS.txt
-          grep -Fq 'AUTHENTICATION' download.html || grep -Fq 'private source repository' download.html
+          grep -Fq 'TEST / LEGACY ONLY' download.html
+          grep -Fq 'SentinelShieldPro-1.0.2-DEBUG.apk' download/legacy/index.html
+          test "$(find download/legacy/chunks -name '*.b64' | wc -l)" -eq 13
           grep -Fq 'PRODUCTION DOWNLOAD LOCKED' index.html
           grep -Fq 'com.sentinelshield.pro' docs/VERSIONS.md
           grep -Fq 'com.uzylabs.sentinelshield.prosec' docs/VERSIONS.md

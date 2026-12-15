@@ -20,7 +20,7 @@
 |---|---|---|---|---|
 | 1.0.0 | `com.uzylabs.sentinelshield.prosec` | AAB exists in private source repository; matching public APK was not found | [AAB record — repository access required](https://github.com/MarkoUzelac/Sentinel-shield-pro/blob/main/release/SentinelShieldPRO-1.0.0-release.aab) | Not mirrored; signer records need reconciliation |
 | 1.0.1 | `com.uzylabs.sentinelshield.prosec` | DEBUG APK, 88.44 MB | [Open Codemagic build](`https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd`) | Build checks passed; artifact endpoint returned HTTP 401 |
-| 1.0.2 | `com.sentinelshield.pro` | APK, 6,802,059 bytes | [Download legacy DEBUG APK](https://sentinel-apk-legacy-test.sentinel-shield-pro-download.pages.dev/) | Mirrored on review preview; DEBUG-signed legacy variant; different package |
+| 1.0.2 | `com.sentinelshield.pro` | `SentinelShieldPro-1.0.2.apk` → `SentinelShieldPro-1.0.2-DEBUG.apk`, 6,802,059 bytes | [Download legacy DEBUG APK](https://sentinel-apk-legacy-test.sentinel-shield-pro-download.pages.dev/) | Mirrored on review preview; DEBUG-signed legacy variant; different package |
 
 ### Important: v1.0.2 is not an update to the installed PRO app
 
