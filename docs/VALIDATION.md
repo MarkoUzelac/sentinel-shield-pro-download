@@ -11,9 +11,9 @@
 | Original v1.0.0 signer certificate | VERIFIED | EF fingerprint recorded in `download/SIGNING-CERTS.txt`; matched against owner-supplied original APK |
 | v1.0.1 production signer/private key | BLOCKED | Matching original private key or Android-verified signing lineage not recovered |
 | v1.0.1 SHA256 | DEBUG: GENERATED & SELF-CHECKED; PRODUCTION: BLOCKED | Build verified the generated checksum; numeric DEBUG digest not yet copied into public register. |
-| Physical-device installation | NOT RUN | Requires supported Android device |
+| Android 17 / API 37.2 emulator install-and-launch smoke test | PENDING | Added to Codemagic workflow on source branch; new emulator run not yet confirmed |\n| Physical-device installation | NOT RUN | Requires supported Android device |
 | Upgrade validation | NOT RUN | Requires signed candidate and installed prior application |
-| Public download asset | DEBUG/TEST AVAILABLE; PRODUCTION BLOCKED | [DEBUG APK](https://api.codemagic.io/artifacts/c5b62fa5-8e54-4c87-877d-44f51187e19d/09e36d60-70e9-4389-9c6c-661a018750bd/SentinelShieldPRO-1.0.1-debug.apk); direct URL tested signed-out. |
-| Cloudflare preview | NOT RUN | Pages project is manually deployed; new preview not published |
+| Public DEMO download asset | DEBUG/TEST AVAILABLE; PRODUCTION BLOCKED | [DEMO APK](https://api.codemagic.io/artifacts/c5b62fa5-8e54-4c87-877d-44f51187e19d/09e36d60-70e9-4389-9c6c-661a018750bd/SentinelShieldPRO-1.0.1-debug.apk); direct URL tested signed-out. |
+| Cloudflare Pages auto-deploy workflow | CONFIGURED; TOKEN REQUIRED | `.github/workflows/deploy-cloudflare-pages.yml`; repository secret `CLOUDFLARE_API_TOKEN` with Pages:Edit required |\n| Cloudflare Pages public route verification | PENDING | Direct Upload API reports deployment success; public route verification remains blocked by browser/DNS access in this session |
 
 Do not convert a pending or blocked state to PASS without linked evidence. The verified v1.0.0 fingerprint is certificate identity evidence only; it does not recover the private key or authorize a v1.0.1 build.
