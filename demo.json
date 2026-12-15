@@ -19,5 +19,10 @@
   "productionSigning": "BLOCKED_ORIGINAL_EF_PRIVATE_KEY_NOT_RECOVERED",
   "emulatorStatus": "PENDING_NEXT_CODEMAGIC_RUN_WITH_ANDROID_17_API_37_2_EMULATOR",
   "publicMirrorStatus": "NOT_PUBLISHED_CODEMAGIC_ARTIFACT_RETURNED_HTTP_401_TO_AUTOMATED_PUBLIC_FETCH",
-  "publicDownloadPage": "https://sentinel-shield-pro-download.pages.dev/demo.html"
+  "publicDownloadPage": "https://sentinel-shield-pro-download.pages.dev/demo.html",
+  "latestSourceBranch": "fix/lint-cleanup-test-apk-2026-12-15",
+  "latestSourceCommit": "5b641ec023eb528e9e1b44233abcfa9f7adc825d",
+  "latestSourcePR": "https://github.com/MarkoUzelac/Sentinel-shield-pro/pull/25",
+  "latestSourceStatus": "NOT_BUILT_RUNNER_ADMISSION_BLOCKED",
+  "latestSourceDescription": "Candidate source branch contains updated Android 17/API 37.2 emulator and lint pipeline. No new APK produced; v1.0.1 DEBUG remains latest successful build."
 }

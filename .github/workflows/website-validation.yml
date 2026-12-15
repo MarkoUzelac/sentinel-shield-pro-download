@@ -28,6 +28,16 @@ jobs:
           grep -Fq 'HTTP 401' demo.html
           grep -Fq 'HTTP 401' download.html
           grep -Fq 'HTTP 401' download/index.html
+          grep -Fq 'fix/lint-cleanup-test-apk-2026-12-15' demo.html
+          grep -Fq '5b641ec023eb528e9e1b44233abcfa9f7adc825d' demo.html
+          grep -Fq 'NOT BUILT / RUNNER ADMISSION BLOCKED' demo.html
+          grep -Fq 'fix/lint-cleanup-test-apk-2026-12-15' download.html
+          grep -Fq '5b641ec023eb528e9e1b44233abcfa9f7adc825d' download.html
+          grep -Fq 'NOT BUILT / RUNNER ADMISSION BLOCKED' download.html
+          grep -Fq 'fix/lint-cleanup-test-apk-2026-12-15' download/index.html
+          grep -Fq '5b641ec023eb528e9e1b44233abcfa9f7adc825d' download/index.html
+          grep -Fq 'NOT BUILT / RUNNER ADMISSION BLOCKED' download/index.html
+          grep -Fq 'latestSourceStatus' demo.json
           grep -Fq 'PRODUCTION RELEASE NOT YET VERIFIED' download/index.html
           ! grep -Fq 'https://api.codemagic.io/artifacts/' index.html demo.html download.html download/index.html
           ! grep -Eiq 'https?://[^ ]+/(SentinelShieldPRO-1\.0\.1-(production|release)\.(apk|aab))' index.html download/index.html
