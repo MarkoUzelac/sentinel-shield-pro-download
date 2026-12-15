@@ -1,0 +1,22 @@
+{
+  "product": "Sentinel Shield PRO",
+  "channel": "DEMO / DEBUG",
+  "version": "1.0.1",
+  "versionCode": 10100,
+  "package": "com.uzylabs.sentinelshield.prosec",
+  "minSdk": 24,
+  "targetSdk": 37,
+  "sourceBranch": "fix/lint-cleanup-test-apk-2026-12-15",
+  "sourceCommit": "fa3e9f1c33577c2db335d90e004a4ca9cca896cd",
+  "codemagicBuildId": "6b20cf0a6ec480f3788efdcd",
+  "codemagicBuildUrl": "https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd",
+  "apkName": "SentinelShieldPRO-1.0.1-debug.apk",
+  "apkSizeBytes": 92729241,
+  "apkSizeDisplay": "88.44 MB",
+  "apkUrl": "https://api.codemagic.io/artifacts/c5b62fa5-8e54-4c87-877d-44f51187e19d/09e36d60-70e9-4389-9c6c-661a018750bd/SentinelShieldPRO-1.0.1-debug.apk",
+  "artifactsZipUrl": "https://api.codemagic.io/artifacts/64a811fd-a9e1-46be-8656-20ca864d1a4c/d736f015-94a1-4154-abd5-570a522cea17/SentinelShield_5_artifacts.zip",
+  "status": "VERIFIED_BUILD_DEBUG_ONLY",
+  "productionReleaseAllowed": false,
+  "productionSigning": "BLOCKED_ORIGINAL_EF_PRIVATE_KEY_NOT_RECOVERED",
+  "emulatorStatus": "PENDING_NEXT_CODEMAGIC_RUN_WITH_ANDROID_17_API_37_2_EMULATOR"
+}
