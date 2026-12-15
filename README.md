@@ -27,7 +27,7 @@
 | Version | Package ID | Artifact / state | Public download |
 |---|---|---|---|
 | **1.0.4** | `com.uzylabs.sentinelshield.prosec` | Release candidate · versionCode 10004 · source/CI/signing gates pending | **Locked** — no verified public APK/AAB yet |
-| 1.0.2 | `com.sentinelshield.pro` | 6,802,059-byte DEBUG-signed legacy APK · versionCode 3 · minSdk 26 / targetSdk 35 | [Legacy test mirror](https://sentinel-apk-legacy-test.sentinel-shield-pro-download.pages.dev/download/legacy/) |
+| 1.0.2 | `com.sentinelshield.pro` | `SentinelShieldPro-1.0.2.apk` · 6,802,059-byte DEBUG-signed legacy APK · versionCode 3 · minSdk 26 / targetSdk 35 | [Legacy test mirror](https://sentinel-apk-legacy-test.sentinel-shield-pro-download.pages.dev/download/legacy/) |
 | 1.0.1 | `com.uzylabs.sentinelshield.prosec` | DEBUG/test build from Codemagic; artifact fetch returned HTTP 401 | [Build evidence](https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd) — owner access may be required |
 | 1.0.0 | `com.uzylabs.sentinelshield.prosec` | Private-source AAB exists; matching APK was not found in checked release folder | [AAB record](https://github.com/MarkoUzelac/Sentinel-shield-pro/blob/main/release/SentinelShieldPRO-1.0.0-release.aab) — private repository access required |
 
