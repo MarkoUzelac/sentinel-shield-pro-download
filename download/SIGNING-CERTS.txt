@@ -13,10 +13,16 @@ The private primary source manifest separately lists:
 AEC65B73CD4065461A934C17C43F588776F129300FE0AE4309D530C6C4C9B4D5
 This differs from the EF fingerprint above. Do not assume they are interchangeable; reconcile with the actual installed production APK and Android signing lineage before enabling updates.
 
+PRIMARY v1.0.4 RELEASE CANDIDATE
+Package: com.uzylabs.sentinelshield.prosec
+Candidate versionName: 1.0.4
+Candidate versionCode: 10004
+STATUS: no production APK/AAB has been published or signer-verified. The release workflow requires the existing keystore and a protected PRODUCTION_CERT_SHA256 variable that matches the actual signer. Do not copy either conflicting fingerprint above into that variable without reconciliation.
+
 ALTERNATE LEGACY v1.0.2
 Package: com.sentinelshield.pro
 Version code: 3
-APK SHA-256 (source-declared):
+APK SHA-256 (source-declared and independently matched to mirrored bytes):
 f92f8dfce4536c209723a5b3a48c8eb0ab254e98410484ce2860ad61658960a3
 Debug signer certificate SHA-256:
 BE:BF:FA:9C:57:74:66:77:23:79:88:1E:71:46:CA:16:A1:9A:B0:F9:65:58:BF:9A:22:3A:C4:35:4E:75:A5:53
