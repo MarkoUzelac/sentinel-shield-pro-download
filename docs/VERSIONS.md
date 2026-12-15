@@ -11,7 +11,7 @@ This public catalogue records the versions located in the owner's accessible rep
 
 ## Direct artifact records
 
-- 1.0.4: no public artifact yet. Track the [private Android CI workflow](https://github.com/MarkoUzelac/Sentinel-shield-pro/actions/workflows/release.yml) and this public portal's release register.
+- 1.0.4: no public artifact yet. Build and signing evidence is tracked in the private source repository; this public catalogue records only owner-approved status and published artifact links.
 - 1.0.0 AAB (private source; owner access required): https://github.com/MarkoUzelac/Sentinel-shield-pro/blob/main/release/SentinelShieldPRO-1.0.0-release.aab
 - 1.0.1 Codemagic build evidence: https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd
 - 1.0.2 legacy DEBUG mirror (review preview): https://sentinel-apk-legacy-test.sentinel-shield-pro-download.pages.dev/download/legacy/
