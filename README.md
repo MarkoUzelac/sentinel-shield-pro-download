@@ -19,7 +19,13 @@ The public portal is prepared for v1.0.1. No production APK is currently publish
 
 The download button remains disabled until a production-signed artifact is built, verified and published as a GitHub Release asset. The original installed v1.0.0 APK has now been matched to its recorded SHA-256 and EF signer certificate. The private key matching that certificate has not been recovered, so v1.0.1 remains blocked. The portal does not fabricate a new APK checksum, file size, publication date or download URL.
 
-## TEST channel status\n\nThe v1.0.1 lint-cleanup candidate is prepared with an API 37 build configuration, but Android build, unit tests and lint have not yet executed. GitHub runner startup failed before a job was created; Codemagic validation has not started. No TEST APK or checksum is published. The portal keeps both TEST and production downloads disabled until their separate verification gates pass.\n\n## Portal features
+## TEST channel status
+
+The v1.0.1 DEBUG/TEST build passed in Codemagic build [6b20cf0a6ec480f3788efdcd](https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd), on PR #25 commit `fa3e9f1c33577c2db335d90e004a4ca9cca896cd`. Android SDK 37.2 installation, Gradle compilation, unit tests, lint, package/version identity, APK alignment and DEBUG signer verification passed. The public TEST APK is [available here](https://api.codemagic.io/artifacts/c5b62fa5-8e54-4c87-877d-44f51187e19d/09e36d60-70e9-4389-9c6c-661a018750bd/SentinelShieldPRO-1.0.1-debug.apk) (88.44 MB).
+
+This is a DEBUG-signed artifact and cannot update the EF-signed production installation. The build generated and self-checked its SHA-256, but the numeric digest is not yet in the public checksum register. Production signing/release remains blocked until the original EF private key or an Android-verified signing lineage is available.
+
+## Portal features
 
 - Responsive UZY LABS dark/phosphor-green design.
 - Dedicated home, download and documentation routes.
