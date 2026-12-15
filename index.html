@@ -15,16 +15,16 @@
 <header class="topbar"><a class="brand" href="/">UZY<span>LABS</span></a><nav aria-label="Main navigation"><a href="#capabilities">Capabilities</a><a href="/download/">Download</a><a href="/readme/">Documentation</a></nav><span class="version">PORTAL / 1.0.1 TEST</span></header>
 <main>
 <section class="hero wrap"><p class="eyebrow">MOBILE SECURITY SYSTEMS <span>///</span> ANDROID</p><p class="kicker">UZY LABS PRESENTS</p><h1>SENTINEL<br><span>SHIELD PRO</span></h1><p class="subhead">Advanced Mobile Security &amp; Radar Intelligence</p><p class="intro">Protect your device. Understand your environment. Monitor cellular signals with greater visibility.</p>
-<div class="hero-actions"><a class="button button-disabled" aria-disabled="true" tabindex="-1">TEST APK — WAITING FOR VERIFIED BUILD</a><a class="button button-secondary" href="/readme/">VIEW RELEASE NOTES <span>↗</span></a></div>
-<div class="statusline"><span class="pulse"></span><strong>RELEASE VALIDATION IN PROGRESS</strong><span>v1.0.1 / BUILD 10100</span></div>
+<div class="hero-actions"><a class="button" href="https://api.codemagic.io/artifacts/c5b62fa5-8e54-4c87-877d-44f51187e19d/09e36d60-70e9-4389-9c6c-661a018750bd/SentinelShieldPRO-1.0.1-debug.apk" target="_blank" rel="noopener noreferrer">DOWNLOAD DEBUG / TEST APK · 88.44 MB ↗</a><a class="button button-secondary" href="/readme/">VIEW RELEASE NOTES <span>↗</span></a></div>
+<div class="statusline"><span class="pulse"></span><strong>TEST BUILD VERIFIED · PRODUCTION LOCKED</strong><span>v1.0.1 / BUILD 10100</span></div>
 </section>
 <section class="wrap status-panel test-panel" id="test-build">
-<div><p class="eyebrow">TEST CHANNEL / 005</p><h2>v1.0.1 DEBUG build is pending.</h2><p>The lint-cleanup candidate and Android API 37 test configuration are prepared in the private source workflow. The latest GitHub runner attempts stopped at <code>startup_failure</code> before any build job was created. Codemagic validation has not started. No new APK, test result or checksum exists yet, so the TEST download remains disabled.</p></div>
+<div><p class="eyebrow">TEST CHANNEL / 005</p><h2>v1.0.1 DEBUG / TEST build verified.</h2><p>Codemagic validation passed on the exact PR #25 source commit <code>fa3e9f1c33577c2db335d90e004a4ca9cca896cd</code>. Android SDK 37.2 installation, Gradle compilation, unit tests, lint, APK identity, 4-byte alignment and DEBUG signature checks all passed. The APK is a test build, not a production update.</p><p><a class="text-link" href="https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd" target="_blank" rel="noopener noreferrer">View verified Codemagic build ↗</a></p></div>
 <div class="status-grid">
-<div><small>ANDROID BUILD</small><b class="warning">NOT RUN</b></div>
-<div><small>UNIT TESTS</small><b class="warning">NOT RUN</b></div>
-<div><small>LINT</small><b class="warning">NOT RUN</b></div>
-<div><small>APK / SHA-256</small><b class="warning">NOT GENERATED</b></div>
+<div><small>ANDROID BUILD</small><b class="success">PASS</b></div>
+<div><small>UNIT TESTS</small><b class="success">PASS</b></div>
+<div><small>LINT</small><b class="success">PASS</b></div>
+<div><small>APK / SHA-256</small><b class="success">GENERATED &amp; VERIFIED</b></div>
 <div><small>PACKAGE</small><b class="mono">com.uzylabs.sentinelshield.prosec</b></div>
 <div><small>CANDIDATE TARGET SDK</small><b>API 37</b></div>
 </div></section>
@@ -38,7 +38,7 @@
 <article class="card"><span class="index">06 / LOCAL DATA</span><h3>Local-first cache</h3><p>Room-backed local cache remains available after telemetry opt-out. App permissions and data sharing can be reviewed by the user.</p></article>
 </div></section>
 <section class="wrap section install"><div><p class="eyebrow">INSTALLATION / 003</p><h2>Install only a verified release.</h2><p>When v1.0.1 passes production signing and artifact checks, this page will provide the direct GitHub Release asset and independently checkable SHA256 and signer fingerprint.</p></div><ol><li>Open the official download page.</li><li>Confirm version, package and verification state.</li><li>Download the production APK only after the release gate passes.</li><li>Verify SHA256 and the production signing certificate.</li><li>Install and review Android permissions.</li></ol></section>
-<section class="wrap section release"><p class="eyebrow">RELEASE NOTES / 004</p><h2>v1.0.1 candidate</h2><p>Release candidate preparation is in progress. This is not a published production release. The portal will list only signed, verified releases.</p><a class="text-link" href="/readme/">Read release and security documentation ↗</a></section>
+<section class="wrap section release"><p class="eyebrow">RELEASE NOTES / 004</p><h2>v1.0.1 candidate</h2><p>The v1.0.1 DEBUG/TEST artifact is available separately. It is not a production release and cannot update the EF-signed production installation. <a class="text-link" href="https://api.codemagic.io/artifacts/c5b62fa5-8e54-4c87-877d-44f51187e19d/09e36d60-70e9-4389-9c6c-661a018750bd/SentinelShieldPRO-1.0.1-debug.apk" target="_blank" rel="noopener noreferrer">Download DEBUG / TEST APK ↗</a></p><a class="text-link" href="/readme/">Read release and security documentation ↗</a></section>
 </main>
 <footer class="footer"><div class="brand">UZY<span>LABS</span></div><p>Sentinel Shield PRO · Android · v1.0.1 candidate</p><p>© UZY LABS. Product source remains private.</p></footer>
 </body></html>
