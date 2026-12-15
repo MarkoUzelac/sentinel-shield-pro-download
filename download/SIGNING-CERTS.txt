@@ -1,4 +1,16 @@
-Sentinel Shield PRO v1.0.1
-STATUS: PENDING — production signer has not been verified against a signed release APK.
-No public production certificate fingerprint is asserted by this file.
-Historical fingerprints are intentionally excluded until the actual release signer is independently verified.
+Sentinel Shield PRO signing certificate register
+
+Original installed production application:
+Package: com.uzylabs.sentinelshield.prosec
+Version: 1.0.0
+Version code: 1
+Owner-supplied original APK SHA-256:
+ab9371a35a8f14c086a0a79f719a42a806ce7e40460c99d71b2f6d7cc26a2364
+Original signer certificate SHA-256 fingerprint:
+EF:D:2:10:8:1:1D:F:D:78:F:9:BA:9:D:22:D:1:6C:A:2:25:5:9:A0:8:1:BB:B:9:76:E:4:8F:B:6:0D:9:8:F1:F:1:48:D:8:FD:4:3
+
+STATUS: VERIFIED — the uploaded original APK matched the recorded APK SHA-256, and its embedded signer certificate matched the original EF fingerprint previously recorded for the installed application.
+
+This is public certificate metadata only. An APK contains the public certificate, not the private signing key. The matching private keystore has not been recovered.
+
+v1.0.1 STATUS: PENDING — no production-signed v1.0.1 APK/AAB is approved or published. The matching original private key or an Android-verified signing lineage is still required. A separately generated AEC key does not match the original installation and must not be used for an in-place update.
