@@ -17,5 +17,7 @@
   "status": "VERIFIED_BUILD_DEBUG_ONLY",
   "productionReleaseAllowed": false,
   "productionSigning": "BLOCKED_ORIGINAL_EF_PRIVATE_KEY_NOT_RECOVERED",
-  "emulatorStatus": "PENDING_NEXT_CODEMAGIC_RUN_WITH_ANDROID_17_API_37_2_EMULATOR"
+  "emulatorStatus": "PENDING_NEXT_CODEMAGIC_RUN_WITH_ANDROID_17_API_37_2_EMULATOR",
+  "publicMirrorStatus": "NOT_PUBLISHED_CODEMAGIC_ARTIFACT_RETURNED_HTTP_401_TO_AUTOMATED_PUBLIC_FETCH",
+  "publicDownloadPage": "https://sentinel-shield-pro-download.pages.dev/demo.html"
 }
