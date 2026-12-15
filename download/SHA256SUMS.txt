@@ -1,12 +1,16 @@
-Sentinel Shield PRO — source artifact checksum register
+Sentinel Shield PRO — public artifact checksum register
 
-Alternate legacy v1.0.2 APK (source-declared checksum; file has not yet been mirrored into this public repository):
+Alternate legacy v1.0.2 DEBUG APK (exact bytes independently verified; hosted in the review-branch legacy mirror):
 f92f8dfce4536c209723a5b3a48c8eb0ab254e98410484ce2860ad61658960a3  SentinelShieldPro-1.0.2.apk
 
 Original installed primary v1.0.0 APK (owner-supplied verification reference; not a current public download asset):
 ab9371a35a8f14c086a0a79f719a42a806ce7e40460c99d71b2f6d7cc26a2364
 
+v1.0.4:
+PENDING — no v1.0.4 APK or AAB has been published. Generate checksums from the final signed CI artifacts only.
+
 IMPORTANT:
-- The v1.0.2 digest above is transcribed from the private source repository's SHA256SUMS file. Recompute it against the public mirror after upload.
+- The v1.0.2 digest above was independently computed from the exact 6,802,059-byte source APK and matches the private source register. The review preview reassembles 13 segments and checks this digest before offering the download.
 - The v1.0.0 value identifies an owner-supplied original APK used for prior signer verification. It is not a checksum for the AAB.
-- No production APK checksum is approved for the current release.
+- v1.0.2 is a DEBUG-signed alternate package, not the primary PRO application.
+- No production APK checksum is approved for the current primary release.

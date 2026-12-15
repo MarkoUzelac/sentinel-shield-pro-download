@@ -1,22 +1,16 @@
 {
   "product": "Sentinel Shield PRO",
   "publisher": "UZY LABS",
-  "catalogueStatus": "public-documentation-updated",
+  "catalogueStatus": "public-documentation-updated-review-branch",
   "productionDownloadStatus": "locked",
-  "publicApkMirrorStatus": "blocked-private-source-binary-transfer",
   "versions": [
     {
-      "version": "1.0.0",
+      "version": "1.0.4",
       "packageId": "com.uzylabs.sentinelshield.prosec",
-      "artifact": "AAB",
-      "status": "private-aab-only-no-public-apk"
-    },
-    {
-      "version": "1.0.1",
-      "packageId": "com.uzylabs.sentinelshield.prosec",
-      "versionCode": 10100,
-      "buildType": "debug",
-      "status": "codemagic-build-passed-artifact-http-401"
+      "versionCode": 10004,
+      "buildType": "release-candidate",
+      "status": "source-feature-ci-and-signer-verification-pending",
+      "publicDownload": false
     },
     {
       "version": "1.0.2",
@@ -26,7 +20,23 @@
       "targetSdk": 35,
       "buildType": "debug",
       "sha256": "f92f8dfce4536c209723a5b3a48c8eb0ab254e98410484ce2860ad61658960a3",
-      "status": "legacy-alternate-package-source-access-required"
+      "status": "legacy-debug-mirror-review-preview-not-production",
+      "publicDownload": true
+    },
+    {
+      "version": "1.0.1",
+      "packageId": "com.uzylabs.sentinelshield.prosec",
+      "versionCode": 10100,
+      "buildType": "debug",
+      "status": "codemagic-build-reported-passed-artifact-http-401",
+      "publicDownload": false
+    },
+    {
+      "version": "1.0.0",
+      "packageId": "com.uzylabs.sentinelshield.prosec",
+      "artifact": "AAB",
+      "status": "private-aab-only-signer-reconciliation-required",
+      "publicDownload": false
     }
   ]
 }
