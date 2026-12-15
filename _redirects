@@ -1,2 +1,4 @@
 /download /download/ 301
 /readme /readme/ 301
+/download/ /download/index.html 200
+/readme/ /readme/index.html 200
