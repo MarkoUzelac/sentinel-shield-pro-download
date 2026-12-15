@@ -35,7 +35,7 @@ jobs:
           grep -Fq 'ImsiScannerTileService' docs/VALIDATION.md
           grep -Fq 'PRODUCTION DOWNLOAD LOCKED' index.html
           grep -Fq 'PRODUCTION DOWNLOAD LOCKED' download.html
-          grep -Fq 'LOCKED' demo.json
+          grep -Fq '"productionDownloadStatus": "locked"' demo.json
           grep -Fq 'com.sentinelshield.pro' docs/VERSIONS.md
           grep -Fq 'com.uzylabs.sentinelshield.prosec' docs/VERSIONS.md
           grep -Fq 'PRODUCTION_CERT_SHA256' download/SIGNING-CERTS.txt
