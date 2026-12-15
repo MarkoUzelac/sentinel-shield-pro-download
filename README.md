@@ -17,7 +17,7 @@ The public portal is prepared for v1.0.1. No production APK is currently publish
 | Target Android | API 36 / Android 16 |
 | Release state | Validation in progress |
 
-The download button remains disabled until a production-signed artifact is built, verified and published as a GitHub Release asset. The portal does not fabricate a checksum, certificate fingerprint, file size, publication date or download URL.
+The download button remains disabled until a production-signed artifact is built, verified and published as a GitHub Release asset. The original installed v1.0.0 APK has now been matched to its recorded SHA-256 and EF signer certificate. The private key matching that certificate has not been recovered, so v1.0.1 remains blocked. The portal does not fabricate a new APK checksum, file size, publication date or download URL.
 
 ## Portal features
 
@@ -41,7 +41,7 @@ It checks required files, fail-closed release status, metadata, headings and loc
 
 ## Release verification
 
-See [Release process](docs/RELEASE_PROCESS.md), [Security](docs/SECURITY.md), [Deployment](docs/DEPLOYMENT.md), and [Validation register](docs/VALIDATION.md).
+See [Release process](docs/RELEASE_PROCESS.md), [Security](docs/SECURITY.md), [Deployment](docs/DEPLOYMENT.md), and [Validation register](docs/VALIDATION.md). The [signing certificate register](download/SIGNING-CERTS.txt) records the verified original v1.0.0 certificate separately from the still-blocked v1.0.1 release.
 
 A SHA256 checksum establishes byte integrity, not publisher identity. The APK signer must independently match the approved production certificate. Do not publish debug, unsigned or mismatched-package builds.
 
