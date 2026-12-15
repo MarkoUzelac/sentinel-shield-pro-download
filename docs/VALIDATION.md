@@ -1,19 +1,46 @@
-# Validation register — v1.0.1
+# Validation register
 
-| Gate | State | Evidence |
+**Audit date:** 2026-12-15
+
+## Public catalogue / portal
+
+| Gate | State | Notes |
 |---|---|---|
-| Static portal structure | PASS (prior run #31; new revision pending revalidation) | GitHub Actions website validation |
-| Homepage and download page | SOURCE UPDATED; DEPLOYMENT PENDING | Homepage and download page now reference the verified DEBUG/TEST artifact; verify the live Cloudflare routes after deployment. |
-| Android validation build | PASS | [Codemagic build](https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd), commit `fa3e9f1c33577c2db335d90e004a4ca9cca896cd` |
-| APK production build | DEBUG/TEST PASS; PRODUCTION BLOCKED | `SentinelShieldPRO-1.0.1-debug.apk` generated; not EF-signed |
-| Package/version identity | PASS | `com.uzylabs.sentinelshield.prosec`, version 1.0.1, code 10100 |
-| Original v1.0.0 APK SHA-256 | VERIFIED | ab9371a35a8f14c086a0a79f719a42a806ce7e40460c99d71b2f6d7cc26a2364 |
-| Original v1.0.0 signer certificate | VERIFIED | EF fingerprint recorded in `download/SIGNING-CERTS.txt`; matched against owner-supplied original APK |
-| v1.0.1 production signer/private key | BLOCKED | Matching original private key or Android-verified signing lineage not recovered |
-| v1.0.1 SHA256 | DEBUG: GENERATED & SELF-CHECKED; PRODUCTION: BLOCKED | Build verified the generated checksum; numeric DEBUG digest not yet copied into public register. |
-| Android 17 / API 37.2 emulator install-and-launch smoke test | PENDING | Added to Codemagic workflow on source branch; new emulator run not yet confirmed |\n| Physical-device installation | NOT RUN | Requires supported Android device |
-| Upgrade validation | NOT RUN | Requires signed candidate and installed prior application |
-| Public DEMO download asset | BUILD VERIFIED; PUBLIC MIRROR BLOCKED | Codemagic build is successful; automated public artifact fetch returned HTTP 401. Stable GitHub Release / R2 mirror still required. |
-| Cloudflare Pages auto-deploy workflow | CONFIGURED; TOKEN REQUIRED | `.github/workflows/deploy-cloudflare-pages.yml`; repository secret `CLOUDFLARE_API_TOKEN` with Pages:Edit required |\n| Cloudflare Pages public route verification | PENDING | Direct Upload API reports deployment success; public route verification remains blocked by browser/DNS access in this session |
+| Canonical public repository | PASS | `MarkoUzelac/sentinel-shield-pro-download` is public. |
+| Product icon and banner | ADDED | Copied into `assets/images/`; referenced from README and site pages. |
+| README / version catalogue | UPDATED | 1.0.0, 1.0.1 and 1.0.2 are distinguished by package ID, artifact and signing state. |
+| Static deployment workflow | UPDATED | Allows `.apk` extension and Android APK MIME type for future verified uploads. |
+| APK 1.0.2 public mirror | BLOCKED | Binary is in a private source repo. The public-site transfer did not complete; current fallback link requires source-repository authentication. |
+| APK 1.0.1 public mirror | BLOCKED | Codemagic artifact fetch returned HTTP 401. |
+| APK 1.0.0 public asset | NOT FOUND | Checked private `release/` listing contained the AAB and metadata, not the APK path claimed in the manifest. |
+| Production APK availability | LOCKED | No primary-package production APK with reconciled signing identity and upgrade verification was approved. |
 
-Do not convert a pending or blocked state to PASS without linked evidence. The verified v1.0.0 fingerprint is certificate identity evidence only; it does not recover the private key or authorize a v1.0.1 build.
+## Artifact identity
+
+### Primary PRO line
+
+- Package: `com.uzylabs.sentinelshield.prosec`
+- v1.0.1 DEBUG build: build `6b20cf0a6ec480f3788efdcd`; source commit `fa3e9f1c33577c2db335d90e004a4ca9cca896cd`.
+- Public build-page evidence reports build, unit tests, lint, package/version identity, APK alignment and DEBUG signer checks as PASS.
+- Automated public artifact retrieval returned HTTP 401; this does not prove a public file download works.
+
+### Alternate v1.0.2
+
+- Package: `com.sentinelshield.pro`
+- Version code: 3; minSdk 26; targetSdk 35.
+- Source-recorded APK SHA-256: `f92f8dfce4536c209723a5b3a48c8eb0ab254e98410484ce2860ad61658960a3`.
+- Debug certificate fingerprint is recorded in `download/SIGNING-CERTS.txt`.
+- The source repository is private; the public portal currently has an owner-authenticated fallback link only.
+
+## Production gate
+
+Do not enable a production download until all of these are true:
+
+1. Exact APK/AAB file is attached to the public repo or a public GitHub Release.
+2. Package ID, versionName, versionCode and minSdk/targetSdk are extracted from that exact file.
+3. `sha256sum` is computed from the exact published bytes and added to the checksum register.
+4. `apksigner verify` passes; signer fingerprint matches the approved signing identity.
+5. The release has passed installation and upgrade validation on a physical Android device.
+6. GitHub Actions validation and Cloudflare Pages deployment pass, and the final public URL is tested unauthenticated.
+
+No step is inferred from a source-code manifest alone.

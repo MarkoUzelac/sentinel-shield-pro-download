@@ -46,7 +46,7 @@ jobs:
           const project = process.env.CF_PROJECT_NAME;
           const api = "https://api.cloudflare.com/client/v4";
           const apiToken = process.env.CLOUDFLARE_API_TOKEN;
-          const allowed = new Set(["html","css","js","txt","xml","svg","png","webp","ico","json","webmanifest","avif","jpg","jpeg","woff","woff2"]);
+          const allowed = new Set(["html","css","js","txt","xml","svg","png","webp","ico","json","webmanifest","avif","jpg","jpeg","woff","woff2","apk"]);
           const fixed = new Set(["_headers","_redirects"]);
           const skipDirs = new Set([".git",".github","node_modules",".wrangler"]);
 
@@ -82,7 +82,8 @@ jobs:
               ".webmanifest":"application/manifest+json",
               ".woff":"font/woff",
               ".woff2":"font/woff2",
-              ".avif":"image/avif"
+              ".avif":"image/avif",
+              ".apk":"application/vnd.android.package-archive"
             })[ext] || "application/octet-stream";
           }
 
