@@ -12,12 +12,12 @@ Public DEMO / DEBUG download portal for Sentinel Shield PRO.
 - Minimum Android: API 24 / Android 7.0
 - Target SDK: API 37 / Android 17
 - File: `SentinelShieldPRO-1.0.1-debug.apk` (88.44 MB)
-- [Download DEMO / DEBUG APK](https://api.codemagic.io/artifacts/c5b62fa5-8e54-4c87-877d-44f51187e19d/09e36d60-70e9-4389-9c6c-661a018750bd/SentinelShieldPRO-1.0.1-debug.apk)
+- [Open the verified Codemagic DEMO build](https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd) (artifact access may require Codemagic sign-in)
 - [Codemagic build evidence](https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd)
 
 The above build passed Android SDK installation, Gradle compilation, unit tests, lint, package/version identity, APK alignment and DEBUG signature verification. It was built from app source commit `fa3e9f1c33577c2db335d90e004a4ca9cca896cd`.
 
-**Important:** this APK is signed with Android DEBUG signing, not the original EF production certificate. It cannot update the installed EF-signed production app. Do not uninstall the production app to try the DEMO build unless app data is backed up and you understand the consequences. Its build-generated SHA-256 was self-checked, but the numeric digest is not published in the public checksum register yet.
+**Important:** this APK is signed with Android DEBUG signing, not the original EF production certificate. It cannot update the installed EF-signed production app. Do not uninstall the production app to try the DEMO build unless app data is backed up and you understand the consequences. Its build-generated SHA-256 was self-checked, but the numeric digest is not published in the public checksum register yet. An automated public download attempt returned HTTP 401, so a stable public APK mirror has not yet been created.
 
 ## Emulator validation
 
