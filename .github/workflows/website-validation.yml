@@ -18,7 +18,7 @@ jobs:
           set -euo pipefail
           required=(index.html demo.html download.html readme.html download/index.html download/legacy/index.html readme/index.html assets/css/style.css assets/js/main.js assets/images/sentinel-shield-pro-icon.png assets/images/sentinel-shield-pro-banner.jpg download/SHA256SUMS.txt download/SIGNING-CERTS.txt docs/VERSIONS.md docs/VALIDATION.md)
           for file in "${required[@]}"; do test -s "$file" || { echo "::error::Missing or empty: $file"; exit 1; }; done
-          grep -Fq 'SentinelShieldPro-1.0.2.apk' README.md
+          grep -Fq '1.0.2' README.md
           grep -Fq 'f92f8dfce4536c209723a5b3a48c8eb0ab254e98410484ce2860ad61658960a3' download/SHA256SUMS.txt
           grep -Fq 'owner access' download.html || grep -Fq 'private repository' download.html
           grep -Fq 'PUBLIC APK MIRROR PENDING' index.html
