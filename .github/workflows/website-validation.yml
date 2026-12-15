@@ -16,14 +16,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          required=(index.html download/index.html readme/index.html assets/css/style.css assets/js/main.js robots.txt sitemap.xml _headers _redirects download/SHA256SUMS.txt download/SIGNING-CERTS.txt docs/RELEASE_PROCESS.md docs/SECURITY.md docs/DEPLOYMENT.md docs/VALIDATION.md)
+          required=(index.html demo.html download.html readme.html download/index.html readme/index.html assets/css/style.css assets/js/main.js robots.txt sitemap.xml _headers _redirects download/SHA256SUMS.txt download/SIGNING-CERTS.txt docs/RELEASE_PROCESS.md docs/SECURITY.md docs/DEPLOYMENT.md docs/VALIDATION.md)
           for file in "${required[@]}"; do test -s "$file" || { echo "::error::Missing or empty: $file"; exit 1; }; done
           grep -q 'TEST BUILD VERIFIED' index.html
           grep -q 'PRODUCTION RELEASE NOT YET VERIFIED' download/index.html
           debug_apk_url='https://api.codemagic.io/artifacts/c5b62fa5-8e54-4c87-877d-44f51187e19d/09e36d60-70e9-4389-9c6c-661a018750bd/SentinelShieldPRO-1.0.1-debug.apk'
           grep -Fq "$debug_apk_url" index.html
+          grep -Fq "$debug_apk_url" demo.html
+          grep -Fq "$debug_apk_url" download.html
           grep -Fq "$debug_apk_url" download/index.html
+          grep -Fq 'DEMO BUILD' demo.html
           grep -Fq 'DEBUG / TEST APK' download/index.html
+          grep -Fq 'PRODUCTION RELEASE NOT YET VERIFIED' download/index.html
           ! grep -Eiq 'https?://[^ ]+/(SentinelShieldPRO-1\.0\.1-(production|release)\.(apk|aab))' index.html download/index.html
           ! grep -Eiq '^[0-9a-f]{64}[[:space:]]+.*\.apk' download/SHA256SUMS.txt
           grep -q 'STATUS: PENDING' download/SHA256SUMS.txt
@@ -38,7 +42,7 @@ jobs:
           from html.parser import HTMLParser
           from pathlib import Path
           import re, sys
-          files = [Path("index.html"), Path("download/index.html"), Path("readme/index.html")]
+          files = [Path("index.html"), Path("demo.html"), Path("download.html"), Path("readme.html"), Path("download/index.html"), Path("readme/index.html")]
           errors=[]
           class Check(HTMLParser):
               def __init__(self): super().__init__(); self.title=False; self.h1=0
@@ -53,7 +57,7 @@ jobs:
               parser=Check(); parser.feed(p.read_text())
               if not parser.title: errors.append(f"{p}: missing title")
               if parser.h1!=1: errors.append(f"{p}: expected exactly one h1, got {parser.h1}")
-          for p in [Path("index.html"),Path("download/index.html"),Path("readme/index.html")]:
+          for p in [Path("index.html"),Path("demo.html"),Path("download.html"),Path("readme.html"),Path("download/index.html"),Path("readme/index.html")]:
               content=p.read_text()
               for href in re.findall(r'href="(/[^"]*)"',content):
                   target=href.split("#",1)[0].split("?",1)[0]
