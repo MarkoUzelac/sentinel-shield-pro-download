@@ -1,23 +1,25 @@
 # Sentinel Shield PRO — version catalogue
 
-This catalogue consolidates the versions that were located across the owner's accessible repositories. It is a release inventory, not a claim that every variant is compatible with every installation.
+This public catalogue records the versions located in the owner's accessible repositories. It is an artifact inventory, not a claim that every build is compatible with every installation.
 
-| Version | Repository / artifact evidence | Package ID | SDK range | Signing / release state |
+| Version | Android package | Version code / SDK | Artifact and evidence | Signing / release state |
 |---|---|---|---|---|
-| 1.0.0 | Private primary repo `MarkoUzelac/Sentinel-shield-pro`; `release/SentinelShieldPRO-1.0.0-release.aab` exists. The manifest references an APK path that is absent from the checked release directory. | `com.uzylabs.sentinelshield.prosec` | min 24; target 36 per manifest | Production/signing records conflict: AEC fingerprint in primary manifest versus EF original installed-app fingerprint in the public portal register. Do not publish a production APK until reconciled. |
-| 1.0.1 | Private primary source; Codemagic build `6b20cf0a6ec480f3788efdcd`; source commit `fa3e9f1c33577c2db335d90e004a4ca9cca896cd`. | `com.uzylabs.sentinelshield.prosec` | min 24; target 37 candidate | DEBUG-signed test build. SDK installation, Gradle compilation, unit tests, lint, package/version identity, alignment and debug signature checks were reported as PASS. Public artifact fetch returned HTTP 401; no public mirror. |
-| 1.0.2 | Private source binary `release/SentinelShieldPro-1.0.2.apk` (6,802,059 bytes); mirrored as 13 Base64 segments on review branch; browser reconstructs and SHA-256-checks the APK. | `com.sentinelshield.pro` | min 26; target 35 | Debug certificate, versionCode 3. Separate package. Not an update for `com.uzylabs.sentinelshield.prosec`; not production or Play upload. |
+| **1.0.4** | `com.uzylabs.sentinelshield.prosec` | planned code 10004; minSdk 24; compileSdk 36.1; targetSdk 36 in the inspected primary build configuration | Candidate release scope: forensic CSV/JSON export, SHA-256 integrity information, signal chart animation and IMSI Quick Settings tile | **RELEASE CANDIDATE / DOWNLOAD LOCKED.** The current primary source inspection did not find `ForensicDataExporter` or `ImsiScannerTileService`; release feature gate is designed to fail until they exist and are registered. No public APK/AAB checksum or release signature is approved. |
+| 1.0.2 | `com.sentinelshield.pro` | code 3; minSdk 26; targetSdk 35 | 6,802,059-byte APK in alternate private source repository; mirrored as 13 Base64 segments on the legacy review branch | DEBUG certificate. Separate package. Not an update for `com.uzylabs.sentinelshield.prosec`; not production or a Play upload key. |
+| 1.0.1 | `com.uzylabs.sentinelshield.prosec` | code 10100; minSdk 24; targetSdk 37 candidate | Private primary source; Codemagic build `6b20cf0a6ec480f3788efdcd`; source commit `fa3e9f1c33577c2db335d90e004a4ca9cca896cd` | DEBUG/test build. Build/unit-test/lint/package/version/alignment/debug-signature checks were reported as passed. Public artifact fetch returned HTTP 401; no public APK mirror. |
+| 1.0.0 | `com.uzylabs.sentinelshield.prosec` | minSdk 24; targetSdk 36 per inspected manifest/configuration | Private primary repository contains `release/SentinelShieldPRO-1.0.0-release.aab`; matching APK was not found in the checked release folder | Signing records conflict: source manifest AEC fingerprint vs EF fingerprint recorded for original installed APK. Do not publish an update until signing lineage is reconciled. |
 
 ## Direct artifact records
 
+- 1.0.4: no public artifact yet. Track the [private Android CI workflow](https://github.com/MarkoUzelac/Sentinel-shield-pro/actions/workflows/release.yml) and this public portal's release register.
 - 1.0.0 AAB (private source; owner access required): https://github.com/MarkoUzelac/Sentinel-shield-pro/blob/main/release/SentinelShieldPRO-1.0.0-release.aab
-- 1.0.1 Codemagic test build: https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd
-- 1.0.2 APK (private source; owner access required): https://github.com/MarkoUzelac/SentinelShieldPro/raw/refs/heads/main/release/SentinelShieldPro-1.0.2.apk
+- 1.0.1 Codemagic build evidence: https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd
+- 1.0.2 legacy DEBUG mirror (review preview): https://sentinel-apk-legacy-test.sentinel-shield-pro-download.pages.dev/download/legacy/
 
-## Compatibility rule
+## Compatibility and installation rule
 
-Android package identity and signing identity both matter. The 1.0.2 applicationId differs from the primary PRO package. The 1.0.1 test APK has the primary package ID but uses DEBUG signing, not the original production signer. Neither can be presented as a verified production update to the original installed application.
+Both Android package identity and signing identity matter. Version 1.0.2 has a different applicationId. Version 1.0.1 has the primary package ID but is DEBUG-signed, not the original production signer. Neither is a verified production update to the original installed application.
 
 ## Publication rule
 
-A production file is listed as a public release only after it exists as a public APK/GitHub Release asset, has a nonzero asset size, has an independently calculated SHA-256, passes apksigner verification against the approved production signer, and passes device installation/upgrade tests. The v1.0.2 mirror is an explicitly labelled DEBUG/legacy test asset on a review preview, not a production release.
+A production file is listed as publicly downloadable only after it exists as a public APK/GitHub Release asset, has a nonzero asset size, has an independently calculated SHA-256, passes signature verification against the approved production signer, and passes device installation/upgrade testing. A private-repository URL is an owner-access link, not a public download.
