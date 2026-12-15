@@ -1,0 +1,200 @@
+name: Deploy portal to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sentinel-shield-pro-pages-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Direct-upload static portal to Cloudflare Pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portal
+        uses: actions/checkout@v4
+
+      - name: Deploy portal assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: b6862858031761049b4249796d815d6f
+          CF_PROJECT_NAME: sentinel-shield-pro-download
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "::error::Missing repository Actions secret CLOUDFLARE_API_TOKEN."
+            echo "::error::Add a Cloudflare API token scoped to this Pages project with Pages:Edit, then re-run this workflow."
+            exit 1
+          fi
+
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const crypto = require("node:crypto");
+
+          const account = process.env.CF_ACCOUNT_ID;
+          const project = process.env.CF_PROJECT_NAME;
+          const api = "https://api.cloudflare.com/client/v4";
+          const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+          const allowed = new Set(["html","css","js","txt","xml","svg","png","webp","ico","json","webmanifest","avif","jpg","jpeg","woff","woff2"]);
+          const fixed = new Set(["_headers","_redirects"]);
+          const skipDirs = new Set([".git",".github","node_modules",".wrangler"]);
+
+          function walk(dir, out = []) {
+            for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
+              if (entry.isDirectory()) {
+                if (!skipDirs.has(entry.name)) walk(path.join(dir, entry.name), out);
+                continue;
+              }
+              if (!entry.isFile()) continue;
+              const rel = path.relative(".", path.join(dir, entry.name)).split(path.sep).join("/");
+              const ext = path.extname(rel).slice(1).toLowerCase();
+              if (fixed.has(rel) || allowed.has(ext)) out.push(rel);
+            }
+            return out;
+          }
+
+          function contentType(file) {
+            const ext = path.extname(file).toLowerCase();
+            return ({
+              ".html":"text/html; charset=utf-8",
+              ".css":"text/css; charset=utf-8",
+              ".js":"text/javascript; charset=utf-8",
+              ".txt":"text/plain; charset=utf-8",
+              ".xml":"application/xml; charset=utf-8",
+              ".svg":"image/svg+xml",
+              ".png":"image/png",
+              ".webp":"image/webp",
+              ".jpg":"image/jpeg",
+              ".jpeg":"image/jpeg",
+              ".ico":"image/x-icon",
+              ".json":"application/json",
+              ".webmanifest":"application/manifest+json",
+              ".woff":"font/woff",
+              ".woff2":"font/woff2",
+              ".avif":"image/avif"
+            })[ext] || "application/octet-stream";
+          }
+
+          async function request(url, options = {}, token = apiToken) {
+            const response = await fetch(url, {
+              ...options,
+              headers: {
+                Authorization: `Bearer ${token}`,
+                ...(options.body instanceof FormData ? {} : {"Content-Type":"application/json"}),
+                ...(options.headers || {})
+              }
+            });
+            const payload = await response.json().catch(() => ({}));
+            if (!response.ok || payload.success === false) {
+              throw new Error(`${response.status} ${response.statusText}: ${JSON.stringify(payload.errors || payload)}`);
+            }
+            return payload;
+          }
+
+          (async () => {
+            const files = walk(".").sort();
+            if (!files.includes("index.html") || !files.includes("demo.html") || !files.includes("download.html")) {
+              throw new Error("Missing required root portal pages.");
+            }
+
+            const records = files.map(file => {
+              const bytes = fs.readFileSync(file);
+              return {
+                file,
+                bytes,
+                hash: crypto.createHash("md5").update(bytes).digest("hex"),
+                contentType: contentType(file)
+              };
+            });
+
+            const base = `${api}/accounts/${account}/pages/projects/${project}`;
+            const tokenResponse = await request(`${base}/upload-token`);
+            const uploadJwt = tokenResponse.result?.jwt;
+            if (!uploadJwt) throw new Error("Cloudflare did not return a Pages upload JWT.");
+
+            const checkResponse = await request(`${api}/pages/assets/check-missing`, {
+              method:"POST",
+              headers:{"Content-Type":"application/json"},
+              body:JSON.stringify({hashes:records.map(x=>x.hash)})
+            }, uploadJwt);
+            const missing = new Set(Array.isArray(checkResponse.result) ? checkResponse.result : (checkResponse.result?.missing || []));
+            const toUpload = records.filter(x=>missing.has(x.hash));
+
+            for (let offset=0; offset<toUpload.length; offset+=25) {
+              const batch=toUpload.slice(offset,offset+25);
+              await request(`${api}/pages/assets/upload`, {
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(batch.map(x=>({
+                  base64:true,
+                  key:x.hash,
+                  metadata:{contentType:x.contentType},
+                  value:x.bytes.toString("base64")
+                })))
+              }, uploadJwt);
+            }
+
+            await request(`${api}/pages/assets/upsert-hashes`, {
+              method:"POST",
+              headers:{"Content-Type":"application/json"},
+              body:JSON.stringify({hashes:records.map(x=>x.hash)})
+            }, uploadJwt);
+
+            const manifest={};
+            for (const item of records) manifest[item.file]=item.hash;
+            const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,"utf8"));
+            const commitMessage=event.head_commit?.message || event.workflow_run?.head_commit?.message || "Portal update";
+
+            const form=new FormData();
+            form.append("manifest",JSON.stringify(manifest));
+            form.append("branch","main");
+            form.append("commit_dirty","false");
+            form.append("commit_hash",process.env.GITHUB_SHA);
+            form.append("commit_message",commitMessage.slice(0,200));
+            for (const special of ["_headers","_redirects"]) {
+              if (fs.existsSync(special)) {
+                form.append(special,new Blob([fs.readFileSync(special)],{type:"text/plain"}),special);
+              }
+            }
+
+            const deployment=await request(`${base}/deployments`,{method:"POST",body:form});
+            const id=deployment.result?.id;
+            if (!id) throw new Error("Cloudflare did not return a deployment ID.");
+
+            let latest=null;
+            for (let i=0;i<60;i++) {
+              const state=await request(`${base}/deployments/${id}`,{method:"GET"});
+              latest=state.result;
+              const status=latest.latest_stage?.status;
+              if (status==="success") break;
+              if (status==="failure" || status==="canceled") {
+                throw new Error(`Pages deployment ${id} finished with ${status}.`);
+              }
+              await new Promise(resolve=>setTimeout(resolve,2000));
+            }
+            if (latest?.latest_stage?.status!=="success") {
+              throw new Error(`Pages deployment ${id} did not reach success in the polling window.`);
+            }
+            console.log(JSON.stringify({
+              deployment_id:id,
+              url:latest.url,
+              canonical_project:project,
+              branch:"main",
+              source_commit:process.env.GITHUB_SHA,
+              files:records.length,
+              uploaded_missing_assets:toUpload.length,
+              status:latest.latest_stage.status
+            },null,2));
+          })().catch(error=>{console.error(error);process.exit(1);});
+          NODE
