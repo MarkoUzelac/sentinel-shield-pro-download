@@ -3,7 +3,7 @@
   "publisher": "UZY LABS",
   "catalogueStatus": "public-documentation-updated",
   "productionDownloadStatus": "locked",
-  "publicApkMirrorStatus": "blocked-private-source-binary-transfer",
+  "publicApkMirrorStatus": "legacy-debug-test-mirror-on-review-preview-only",
   "versions": [
     {
       "version": "1.0.0",
@@ -26,7 +26,7 @@
       "targetSdk": 35,
       "buildType": "debug",
       "sha256": "f92f8dfce4536c209723a5b3a48c8eb0ab254e98410484ce2860ad61658960a3",
-      "status": "legacy-alternate-package-source-access-required"
+      "status": "mirrored-in-review-preview-debug-legacy-not-production"
     }
   ]
 }

@@ -10,7 +10,7 @@
 | Product icon and banner | ADDED | Copied into `assets/images/`; referenced from README and site pages. |
 | README / version catalogue | UPDATED | 1.0.0, 1.0.1 and 1.0.2 are distinguished by package ID, artifact and signing state. |
 | Static deployment workflow | UPDATED | Allows `.apk` extension and Android APK MIME type for future verified uploads. |
-| APK 1.0.2 public mirror | BLOCKED | Binary is in a private source repo. The public-site transfer did not complete; current fallback link requires source-repository authentication. |
+| APK 1.0.2 legacy/test mirror | PASS — REVIEW BRANCH ONLY | Exact 6,802,059-byte APK split into 13 review-branch segments; independently computed SHA-256 matches source register. Browser download reassembles and verifies before saving. DEBUG-signed alternate package, not production. |
 | APK 1.0.1 public mirror | BLOCKED | Codemagic artifact fetch returned HTTP 401. |
 | APK 1.0.0 public asset | NOT FOUND | Checked private `release/` listing contained the AAB and metadata, not the APK path claimed in the manifest. |
 | Production APK availability | LOCKED | No primary-package production APK with reconciled signing identity and upgrade verification was approved. |
@@ -30,7 +30,7 @@
 - Version code: 3; minSdk 26; targetSdk 35.
 - Source-recorded APK SHA-256: `f92f8dfce4536c209723a5b3a48c8eb0ab254e98410484ce2860ad61658960a3`.
 - Debug certificate fingerprint is recorded in `download/SIGNING-CERTS.txt`.
-- The source repository is private; the public portal currently has an owner-authenticated fallback link only.
+- The exact binary is represented by 13 Base64 segments on the review branch. Its independently computed SHA-256 matches the source register. A separate Cloudflare preview performs client-side reassembly and verification. It remains a DEBUG-signed alternate package, not a primary-app update or production release.
 
 ## Production gate
 

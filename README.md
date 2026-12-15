@@ -14,13 +14,13 @@
 
 ## Downloads
 
-**The public APK mirror is not yet complete.** The buttons below point to the existing source artifacts and are explicitly labelled where GitHub authentication is required. They must not be interpreted as public unauthenticated downloads.
+**Legacy/test APK mirror:** the separate v1.0.2 DEBUG build is available in the review preview. Its browser download reassembles the file and verifies SHA-256 before saving. The primary production download remains locked.
 
 | Version | Android package | Artifact | Download / evidence | Status |
 |---|---|---|---|---|
 | 1.0.0 | `com.uzylabs.sentinelshield.prosec` | AAB exists in private source repository; matching public APK was not found | [AAB record — repository access required](https://github.com/MarkoUzelac/Sentinel-shield-pro/blob/main/release/SentinelShieldPRO-1.0.0-release.aab) | Not mirrored; signer records need reconciliation |
 | 1.0.1 | `com.uzylabs.sentinelshield.prosec` | DEBUG APK, 88.44 MB | [Open Codemagic build](`https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd`) | Build checks passed; artifact endpoint returned HTTP 401 |
-| 1.0.2 | `com.sentinelshield.pro` | APK, 6,802,059 bytes | [Download APK — source repository access required](`https://github.com/MarkoUzelac/SentinelShieldPro/raw/refs/heads/main/release/SentinelShieldPro-1.0.2.apk`) | Debug-signed legacy variant; different package |
+| 1.0.2 | `com.sentinelshield.pro` | APK, 6,802,059 bytes | [Download legacy DEBUG APK](https://sentinel-apk-legacy-test.sentinel-shield-pro-download.pages.dev/) | Mirrored on review preview; DEBUG-signed legacy variant; different package |
 
 ### Important: v1.0.2 is not an update to the installed PRO app
 
@@ -57,4 +57,4 @@ This repository intentionally contains public-facing release documentation, the 
 
 ## Croatian
 
-Ovo je javni katalog i portal za Sentinel Shield PRO. Javni mirror APK datoteke 1.0.2 još nije dovršen; trenutna poveznica vodi na izvorni privatni repozitorij i zahtijeva pristup. Verzija 1.0.2 ima drugi Android package i debug-potpis — nije produkcijska nadogradnja glavne aplikacije.
+Ovo je javni katalog i portal za Sentinel Shield PRO. Javni test mirror verzije 1.0.2 dostupan je u review previewu. Datoteka je DEBUG-potpisana i koristi drugi Android package; nije produkcijska nadogradnja glavne aplikacije. Produkcijski download ostaje zaključan.
