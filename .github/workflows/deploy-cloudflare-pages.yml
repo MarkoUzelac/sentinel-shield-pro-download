@@ -2,14 +2,14 @@ name: Deploy portal to Cloudflare Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, "mirror/**"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: sentinel-shield-pro-pages-production
+  group: sentinel-shield-pro-pages-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -46,7 +46,7 @@ jobs:
           const project = process.env.CF_PROJECT_NAME;
           const api = "https://api.cloudflare.com/client/v4";
           const apiToken = process.env.CLOUDFLARE_API_TOKEN;
-          const allowed = new Set(["html","css","js","txt","xml","svg","png","webp","ico","json","webmanifest","avif","jpg","jpeg","woff","woff2","apk"]);
+          const allowed = new Set(["html","css","js","txt","xml","svg","png","webp","ico","json","webmanifest","avif","jpg","jpeg","woff","woff2","apk","b64"]);
           const fixed = new Set(["_headers","_redirects"]);
           const skipDirs = new Set([".git",".github","node_modules",".wrangler"]);
 
@@ -83,7 +83,8 @@ jobs:
               ".woff":"font/woff",
               ".woff2":"font/woff2",
               ".avif":"image/avif",
-              ".apk":"application/vnd.android.package-archive"
+              ".apk":"application/vnd.android.package-archive",
+              ".b64":"text/plain; charset=utf-8"
             })[ext] || "application/octet-stream";
           }
 
@@ -159,7 +160,8 @@ jobs:
 
             const form=new FormData();
             form.append("manifest",JSON.stringify(manifest));
-            form.append("branch","main");
+            const deploymentBranch = process.env.GITHUB_REF_NAME === "main" ? "main" : "sentinel-apk-legacy-test";
+            form.append("branch",deploymentBranch);
             form.append("commit_dirty","false");
             form.append("commit_hash",process.env.GITHUB_SHA);
             form.append("commit_message",commitMessage.slice(0,200));
@@ -191,7 +193,7 @@ jobs:
               deployment_id:id,
               url:latest.url,
               canonical_project:project,
-              branch:"main",
+              branch:deploymentBranch,
               source_commit:process.env.GITHUB_SHA,
               files:records.length,
               uploaded_missing_assets:toUpload.length,
