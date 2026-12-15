@@ -6,55 +6,72 @@
 <a href="https://github.com/MarkoUzelac/sentinel-shield-pro-download/actions/workflows/website-validation.yml"><img alt="Website validation" src="https://github.com/MarkoUzelac/sentinel-shield-pro-download/actions/workflows/website-validation.yml/badge.svg?branch=main"></a>
 <a href="https://github.com/MarkoUzelac/sentinel-shield-pro-download/actions/workflows/deploy-cloudflare-pages.yml"><img alt="Cloudflare Pages deployment" src="https://github.com/MarkoUzelac/sentinel-shield-pro-download/actions/workflows/deploy-cloudflare-pages.yml/badge.svg?branch=main"></a>
 <img alt="Public catalogue" src="https://img.shields.io/badge/catalogue-public-success?style=flat-square">
-<img alt="Production status" src="https://img.shields.io/badge/production-download-locked-red?style=flat-square">
+<img alt="v1.0.4" src="https://img.shields.io/badge/v1.0.4-release%20candidate-orange?style=flat-square">
 <img alt="Android" src="https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white&style=flat-square">
 </p>
 
-> **Release integrity notice:** this repository is the public product catalogue, documentation and download portal. It does not publish private Android source code, environment files, signing keystores or credentials.
+> **Release integrity:** this is the public product catalogue, documentation and download portal. The Android source remains private. No keystores, signing passwords, private API keys, Firebase service-account files or source environment files belong in this repository.
 
-## Downloads
+## Official portal
 
-**Legacy/test APK mirror:** the separate v1.0.2 DEBUG build is available in the review preview. Its browser download reassembles the file and verifies SHA-256 before saving. The primary production download remains locked.
+- **Live portal:** https://sentinel-shield-pro-download.pages.dev/
+- **Download catalogue:** https://sentinel-shield-pro-download.pages.dev/download.html
+- **Version history:** [docs/VERSIONS.md](docs/VERSIONS.md)
+- **Validation register:** [docs/VALIDATION.md](docs/VALIDATION.md)
+- **Checksums:** [download/SHA256SUMS.txt](download/SHA256SUMS.txt)
+- **Signing certificate register:** [download/SIGNING-CERTS.txt](download/SIGNING-CERTS.txt)
+- **Public releases:** [GitHub Releases](https://github.com/MarkoUzelac/sentinel-shield-pro-download/releases)
 
-| Version | Android package | Artifact | Download / evidence | Status |
-|---|---|---|---|---|
-| 1.0.0 | `com.uzylabs.sentinelshield.prosec` | AAB exists in private source repository; matching public APK was not found | [AAB record — repository access required](https://github.com/MarkoUzelac/Sentinel-shield-pro/blob/main/release/SentinelShieldPRO-1.0.0-release.aab) | Not mirrored; signer records need reconciliation |
-| 1.0.1 | `com.uzylabs.sentinelshield.prosec` | DEBUG APK, 88.44 MB | [Open Codemagic build](`https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd`) | Build checks passed; artifact endpoint returned HTTP 401 |
-| 1.0.2 | `com.sentinelshield.pro` | `SentinelShieldPro-1.0.2.apk` → `SentinelShieldPro-1.0.2-DEBUG.apk`, 6,802,059 bytes | [Download legacy DEBUG APK](https://sentinel-apk-legacy-test.sentinel-shield-pro-download.pages.dev/) | Mirrored on review preview; DEBUG-signed legacy variant; different package |
+## Version catalogue
 
-### Important: v1.0.2 is not an update to the installed PRO app
+| Version | Package ID | Artifact / state | Public download |
+|---|---|---|---|
+| **1.0.4** | `com.uzylabs.sentinelshield.prosec` | Release candidate · versionCode 10004 · source/CI/signing gates pending | **Locked** — no verified public APK/AAB yet |
+| 1.0.2 | `com.sentinelshield.pro` | 6,802,059-byte DEBUG-signed legacy APK · versionCode 3 · minSdk 26 / targetSdk 35 | [Legacy test mirror](https://sentinel-apk-legacy-test.sentinel-shield-pro-download.pages.dev/download/legacy/) |
+| 1.0.1 | `com.uzylabs.sentinelshield.prosec` | DEBUG/test build from Codemagic; artifact fetch returned HTTP 401 | [Build evidence](https://codemagic.io/app/6b20c0993d162a0192f20881/build/6b20cf0a6ec480f3788efdcd) — owner access may be required |
+| 1.0.0 | `com.uzylabs.sentinelshield.prosec` | Private-source AAB exists; matching APK was not found in checked release folder | [AAB record](https://github.com/MarkoUzelac/Sentinel-shield-pro/blob/main/release/SentinelShieldPRO-1.0.0-release.aab) — private repository access required |
 
-Version 1.0.2 uses package ID `com.sentinelshield.pro`, while the primary PRO line uses `com.uzylabs.sentinelshield.prosec`. The 1.0.2 APK is signed with an Android debug certificate. It is not a production release, not a Play upload key and not an in-place update for the primary package.
+### v1.0.4 — release candidate, not yet downloadable
 
-**Production downloads stay locked** until an APK/AAB is built from the primary source line, verified against the correct production signing identity, and tested as an upgrade. Do not uninstall a production installation just to test a separately signed debug build.
+The requested candidate feature scope includes:
+
+- Forensic CSV and JSON export with SHA-256 integrity information.
+- Evidence & Reports export-format selection.
+- Progressive `PathMeasure` signal-chart animation and Phosphor styling.
+- Quick Settings tile for the IMSI scanner.
+
+The primary source branch currently requires verification of the `ForensicDataExporter` and `ImsiScannerTileService` implementation and manifest registration. The private source workflow enforces these checks before a signed production package can be published. These requested features are not a substitute for source inspection, CI results or device testing.
+
+**No v1.0.4 APK or AAB download link is enabled yet.** The release must pass source feature checks, tests, lint, package/version checks, production signer verification, SHA-256 generation and physical-device installation/upgrade testing.
+
+### Important — 1.0.2 is not an update to the primary PRO app
+
+Version 1.0.2 uses `com.sentinelshield.pro`; the primary PRO line uses `com.uzylabs.sentinelshield.prosec`. The 1.0.2 APK is signed with a DEBUG certificate. It is a separately identified legacy/test build, not a production release and not an in-place update for the primary package. Do not uninstall the primary production app to test it.
 
 ## Product scope
 
 Sentinel Shield PRO is an Android application with a focus on device privacy, cellular visibility, RF/signal workflows, location-aware radar presentation and local security utilities. Availability of radio and sensor data depends on Android version, permissions, carrier implementation and device hardware.
 
-## Release verification
+## Release verification policy
 
-- Primary PRO package: `com.uzylabs.sentinelshield.prosec`
-- Primary minimum Android: API 24 / Android 7.0
-- Primary v1.0.1 debug candidate: versionCode 10100; build source commit `fa3e9f1c33577c2db335d90e004a4ca9cca896cd`
-- Alternate v1.0.2 package: `com.sentinelshield.pro`; versionCode 3; minSdk 26; targetSdk 35
-- v1.0.2 source-declared APK SHA-256: `f92f8dfce4536c209723a5b3a48c8eb0ab254e98410484ce2860ad61658960a3`
-- v1.0.2 debug signer SHA-256: `BE:BF:FA:9C:57:74:66:77:23:79:88:1E:71:46:CA:16:A1:9A:B0:F9:65:58:BF:9A:22:3A:C4:35:4E:75:A5:53`
+A file is listed as a public production download only after:
 
-See [version history](docs/VERSIONS.md), [validation register](docs/VALIDATION.md), [checksum register](download/SHA256SUMS.txt) and [signing certificate register](download/SIGNING-CERTS.txt).
+1. The exact APK/AAB exists as a public repository or GitHub Release asset.
+2. Package ID, versionName, versionCode and SDK information are inspected from that binary.
+3. Its SHA-256 is computed from the exact published bytes.
+4. APK/AAB signature verification passes and matches the approved signing identity.
+5. The release passes physical-device installation and upgrade validation.
+6. Website validation, deployment and unauthenticated public URL checks pass.
 
-## Website
+### Signing identity note
 
-- Live portal: https://sentinel-shield-pro-download.pages.dev/
-- Download page: https://sentinel-shield-pro-download.pages.dev/download.html
-- GitHub repository: https://github.com/MarkoUzelac/sentinel-shield-pro-download
+The available records show conflicting fingerprints for the original primary installation and the primary source's manifest. The mismatch must be resolved against the existing production keystore and original installed APK before enabling an update. A certificate fingerprint is public identity metadata; it is not a private key. Never publish keystore files or passwords.
 
-The static portal is deployed to Cloudflare Pages. The deployment workflow now recognises `.apk` files and serves them using the Android package MIME type when a verified binary is placed in the repository.
+## Related repositories
 
-## Public / private boundary
-
-This repository intentionally contains public-facing release documentation, the product icon, banner and portal HTML. The Android source repositories remain private. Never copy `.env` files, keystores, passwords, private API keys, Firebase service-account credentials or signing secrets into this repository.
+- **Private Android source:** [MarkoUzelac/Sentinel-shield-pro](https://github.com/MarkoUzelac/Sentinel-shield-pro)
+- **Public download catalogue:** [MarkoUzelac/sentinel-shield-pro-download](https://github.com/MarkoUzelac/sentinel-shield-pro-download)
 
 ## Croatian
 
-Ovo je javni katalog i portal za Sentinel Shield PRO. Javni test mirror verzije 1.0.2 dostupan je u review previewu. Datoteka je DEBUG-potpisana i koristi drugi Android package; nije produkcijska nadogradnja glavne aplikacije. Produkcijski download ostaje zaključan.
+Ovo je javni katalog i portal za Sentinel Shield PRO. Verzija 1.0.4 trenutačno je release kandidat, bez potvrđenog javnog APK/AAB download linka. Verzija 1.0.2 dostupna je samo kao zasebna DEBUG/legacy aplikacija s drugim package ID-em — nije nadogradnja primarne produkcijske aplikacije. Izvorni Android kod i signing ključevi ostaju privatni.
