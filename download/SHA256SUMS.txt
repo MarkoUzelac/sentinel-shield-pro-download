@@ -1,3 +1,8 @@
-Sentinel Shield PRO v1.0.1
-STATUS: PENDING — no production APK has been published or independently verified.
-No checksum is available. Do not treat this file as a verified release manifest.
+Sentinel Shield PRO release integrity register
+
+Original installed v1.0.0 APK SHA-256 reference (owner-supplied verification file; not a public release download asset):
+ab9371a35a8f14c086a0a79f719a42a806ce7e40460c99d71b2f6d7cc26a2364
+
+The reference above identifies the original APK supplied for verification. It is not a checksum manifest for a currently published download.
+
+v1.0.1 STATUS: PENDING — no production APK has been published or independently verified. Do not use this reference hash as the checksum of a new build.
