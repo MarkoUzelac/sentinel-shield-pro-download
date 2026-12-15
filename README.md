@@ -14,12 +14,12 @@ The public portal is prepared for v1.0.1. No production APK is currently publish
 | Version | `1.0.1` |
 | Version code | `10100` |
 | Minimum Android | API 24 / Android 7.0 |
-| Target Android | API 36 / Android 16 |
+| Candidate target SDK | API 37 / Android 17 (not yet built) |
 | Release state | Validation in progress |
 
 The download button remains disabled until a production-signed artifact is built, verified and published as a GitHub Release asset. The original installed v1.0.0 APK has now been matched to its recorded SHA-256 and EF signer certificate. The private key matching that certificate has not been recovered, so v1.0.1 remains blocked. The portal does not fabricate a new APK checksum, file size, publication date or download URL.
 
-## Portal features
+## TEST channel status\n\nThe v1.0.1 lint-cleanup candidate is prepared with an API 37 build configuration, but Android build, unit tests and lint have not yet executed. GitHub runner startup failed before a job was created; Codemagic validation has not started. No TEST APK or checksum is published. The portal keeps both TEST and production downloads disabled until their separate verification gates pass.\n\n## Portal features
 
 - Responsive UZY LABS dark/phosphor-green design.
 - Dedicated home, download and documentation routes.
