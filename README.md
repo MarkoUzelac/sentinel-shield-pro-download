@@ -58,3 +58,8 @@ This public repository contains only the download portal and public release asse
 ## Support
 
 Report portal defects through GitHub Issues. Do not post passwords, keystores, API keys, personal information or security-sensitive exploit details in public issues.
+
+
+## v1.0.1 debug candidate
+
+The supplied v1.0.1 APK metadata is verified as DEBUG/TEST only. The binary is not published yet; a public prerelease download link will be added only after the private-source CI build succeeds and the asset is uploaded to this repository. Production download remains disabled until EF signing and upgrade verification pass.
