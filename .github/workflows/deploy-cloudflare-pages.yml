@@ -154,7 +154,7 @@ jobs:
             }, uploadJwt);
 
             const manifest={};
-            for (const item of records) manifest[item.file]=item.hash;
+            for (const item of records) manifest[`/${item.file}`]=item.hash;
             const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,"utf8"));
             const commitMessage=event.head_commit?.message || event.workflow_run?.head_commit?.message || "Portal update";
 
