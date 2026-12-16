@@ -154,7 +154,7 @@ jobs:
             }, uploadJwt);
 
             const manifest={};
-            for (const item of records) manifest[item.file]=item.hash;
+            for (const item of records) manifest[`/${item.file}`]=item.hash;
             const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,"utf8"));
             const commitMessage=event.head_commit?.message || event.workflow_run?.head_commit?.message || "Portal update";
 
@@ -187,6 +187,14 @@ jobs:
             }
             if (latest?.latest_stage?.status!=="success") {
               throw new Error(`Pages deployment ${id} did not reach success in the polling window.`);
+            }
+
+            const canonicalUrl = `https://${project}.pages.dev`;
+            for (const route of ["/", "/download/"]) {
+              const response = await fetch(`${canonicalUrl}${route}`, {headers:{"User-Agent":"Sentinel-Portal-Smoke-Test/1.0"}});
+              if (!response.ok) throw new Error(`Pages smoke test failed: ${route} returned HTTP ${response.status}`);
+              const html = await response.text();
+              if (!/<html[\s>]/i.test(html)) throw new Error(`Pages smoke test failed: ${route} did not return HTML`);
             }
             console.log(JSON.stringify({
               deployment_id:id,
