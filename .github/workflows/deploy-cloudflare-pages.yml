@@ -194,7 +194,7 @@ jobs:
               const response = await fetch(`${canonicalUrl}${route}`, {headers:{"User-Agent":"Sentinel-Portal-Smoke-Test/1.0"}});
               if (!response.ok) throw new Error(`Pages smoke test failed: ${route} returned HTTP ${response.status}`);
               const html = await response.text();
-              if (!/<html[\\s>]/i.test(html)) throw new Error(`Pages smoke test failed: ${route} did not return HTML`);
+              if (!/<html[\s>]/i.test(html)) throw new Error(`Pages smoke test failed: ${route} did not return HTML`);
             }
             console.log(JSON.stringify({
               deployment_id:id,
